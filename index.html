@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Gangsar & Putri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --dark:#170d08;
+      --brown:#2a1710;
+      --gold:#d8b46a;
+      --soft:#fff4df;
+      --cream:#f7e6c6;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,sans-serif;
+      background:radial-gradient(circle at top,#4a2c1d 0%,#1b0e08 42%,#090504 100%);
+      color:var(--soft);
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed;inset:0;
+      background:url("assets/couple_standing.jpg") center/cover no-repeat;
+      opacity:.08;filter:blur(2px);
+      pointer-events:none;
+    }
+    .particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+    .particles span{
+      position:absolute;width:5px;height:5px;border-radius:50%;
+      background:var(--gold);box-shadow:0 0 12px var(--gold);
+      animation:float 9s linear infinite;opacity:.75;
+    }
+    @keyframes float{from{transform:translateY(110vh) scale(.5)}to{transform:translateY(-10vh) scale(1.2)}}
+    .cover{
+      position:fixed;inset:0;z-index:20;
+      background:radial-gradient(circle,#3b2115,#080403 70%);
+      display:flex;align-items:center;justify-content:center;
+      transition:1s ease;
+    }
+    .cover.hide{opacity:0;pointer-events:none}
+    .gate{
+      width:min(92vw,430px);min-height:680px;border:1px solid rgba(216,180,106,.5);
+      border-radius:32px;padding:28px;text-align:center;position:relative;overflow:hidden;
+      box-shadow:0 30px 100px rgba(0,0,0,.7), inset 0 0 80px rgba(216,180,106,.08);
+      background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.01));
+    }
+    .gate:before,.gate:after{
+      content:"";position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#100704,#3b2115,#130805);
+      transition:1.4s cubic-bezier(.22,1,.36,1);z-index:1;border:1px solid rgba(216,180,106,.18)
+    }
+    .gate:before{left:0;transform-origin:left}
+    .gate:after{right:0;transform-origin:right}
+    .gate.open:before{transform:perspective(800px) rotateY(-80deg)}
+    .gate.open:after{transform:perspective(800px) rotateY(80deg)}
+    .gate-content{position:relative;z-index:2;padding-top:40px}
+    .script{font-family:"Great Vibes",cursive;color:var(--gold);font-size:42px}
+    h1,h2,h3,.serif{font-family:Cinzel,serif;letter-spacing:.06em}
+    .cover-img{
+      width:180px;height:180px;border-radius:50%;object-fit:cover;
+      border:2px solid var(--gold);box-shadow:0 0 40px rgba(216,180,106,.4);margin:22px auto;
+    }
+    .btn{
+      border:1px solid rgba(216,180,106,.7);background:linear-gradient(135deg,#e7c97e,#946c30);
+      color:#1a0e07;padding:14px 24px;border-radius:999px;font-weight:700;cursor:pointer;
+      box-shadow:0 12px 35px rgba(216,180,106,.28);text-decoration:none;display:inline-block;
+    }
+    main{position:relative;z-index:3}
+    section{padding:80px 20px;max-width:1050px;margin:auto}
+    .hero{
+      min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px 18px;
+      perspective:1200px;
+    }
+    .stage{
+      width:min(100%,980px);min-height:720px;border-radius:36px;border:1px solid rgba(216,180,106,.45);
+      background:
+        linear-gradient(rgba(25,12,6,.35),rgba(25,12,6,.7)),
+        url("assets/couple_standing.jpg") center/cover no-repeat;
+      box-shadow:0 35px 100px rgba(0,0,0,.65), inset 0 0 120px rgba(216,180,106,.12);
+      display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+      transform:rotateX(2deg);animation:camera 9s ease-in-out infinite alternate;
+    }
+    @keyframes camera{from{transform:rotateX(2deg) scale(1)}to{transform:rotateX(0deg) scale(1.025)}}
+    .stage:before{
+      content:"";position:absolute;inset:-20%;
+      background:radial-gradient(circle at top,rgba(255,225,150,.35),transparent 35%);
+      animation:glow 5s ease-in-out infinite alternate;
+    }
+    @keyframes glow{from{opacity:.45}to{opacity:.9}}
+    .hero-card{
+      position:relative;z-index:1;background:rgba(18,8,4,.55);backdrop-filter:blur(10px);
+      padding:34px;border:1px solid rgba(216,180,106,.5);border-radius:30px;max-width:720px;
+    }
+    .names{font-size:clamp(30px,6vw,64px);line-height:1.25;color:#ffe7ad;text-shadow:0 0 24px rgba(216,180,106,.5)}
+    .and{font-family:"Great Vibes";font-size:76px;color:var(--gold);line-height:1}
+    .date{margin:20px 0;font-family:Cinzel;color:var(--cream);font-size:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{
+      background:rgba(255,255,255,.055);border:1px solid rgba(216,180,106,.35);
+      border-radius:28px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.28);backdrop-filter:blur(8px)
+    }
+    .title{text-align:center;margin-bottom:28px}
+    .title .script{font-size:48px}
+    .title h2{font-size:28px;color:#ffe1a0}
+    .couple{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;align-items:center}
+    .photo{width:100%;border-radius:28px;border:1px solid rgba(216,180,106,.4);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+    .timebox{text-align:center;padding:18px 8px;border-radius:20px;background:rgba(0,0,0,.25);border:1px solid rgba(216,180,106,.25)}
+    .timebox b{font-size:28px;color:#ffe1a0}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+    .gallery img{width:100%;height:260px;object-fit:cover;border-radius:24px;border:1px solid rgba(216,180,106,.3)}
+    .rekening{font-size:22px;font-weight:700;color:#ffe1a0;letter-spacing:.03em;margin:12px 0}
+    input,textarea,select{
+      width:100%;padding:13px 14px;margin:8px 0;border-radius:14px;border:1px solid rgba(216,180,106,.35);
+      background:rgba(0,0,0,.24);color:white;outline:none;
+    }
+    textarea{min-height:100px}
+    footer{text-align:center;padding:70px 20px;color:#e8d1a2}
+    .music{
+      position:fixed;left:16px;bottom:16px;z-index:10;background:rgba(23,13,8,.72);
+      border:1px solid rgba(216,180,106,.45);border-radius:999px;padding:10px 14px;display:flex;gap:10px;align-items:center;
+      backdrop-filter:blur(8px)
+    }
+    .music button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);cursor:pointer}
+    .nav{
+      position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:9;
+      display:flex;flex-direction:column;gap:8px
+    }
+    .nav a{background:rgba(23,13,8,.65);border:1px solid rgba(216,180,106,.35);color:#ffe1a0;text-decoration:none;padding:9px;border-radius:999px;font-size:12px}
+    @media(max-width:720px){
+      .stage{min-height:680px;background-position:center}
+      .hero-card{margin:16px;padding:24px}
+      .countdown{grid-template-columns:repeat(2,1fr)}
+      .nav{display:none}
+      section{padding:60px 16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <div class="cover" id="cover">
+    <div class="gate" id="gate">
+      <div class="gate-content">
+        <p class="script">The Wedding Of</p>
+        <img class="cover-img" src="assets/couple_sitting.jpg" alt="Gangsar dan Putri">
+        <h1 class="serif">Gangsar & Putri</h1>
+        <p style="margin:16px 0 24px">Kepada Yth.<br><b id="guestName">Bapak/Ibu/Saudara/i</b></p>
+        <button class="btn" onclick="openInvite()">Buka Undangan</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm" src="assets/music.mp3" loop></audio>
+
+  <div class="music">
+    <button onclick="toggleMusic()" id="musicBtn">♫</button>
+    <div style="font-size:12px"><b>Janji Suci</b><br>Yovie & Nuno</div>
+  </div>
+
+  <div class="nav">
+    <a href="#home">Home</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#amplop">Amplop</a>
+    <a href="#rsvp">RSVP</a>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="stage">
+        <div class="hero-card">
+          <p class="script">The Wedding Of</p>
+          <div class="names">Gangsar Prayogi, S.E</div>
+          <div class="and">&</div>
+          <div class="names">Putri Desiana J. Paseda, S.E</div>
+          <p class="date">Minggu, 23 Agustus 2026 • 10.00 WITA</p>
+          <a href="#acara" class="btn">Lihat Detail Acara</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mempelai">
+      <div class="title">
+        <p class="script">Assalamu’alaikum</p>
+        <h2>Warahmatullahi Wabarakatuh</h2>
+      </div>
+      <div class="couple">
+        <img class="photo" src="assets/couple_bw.jpg" alt="Foto pasangan">
+        <div class="card">
+          <p style="line-height:1.9">
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan kami:
+          </p>
+          <br>
+          <h2 class="serif" style="color:#ffe1a0">Gangsar Prayogi, S.E</h2>
+          <p class="script" style="font-size:42px">&</p>
+          <h2 class="serif" style="color:#ffe1a0">Putri Desiana J. Paseda, S.E</h2>
+          <br>
+          <p style="line-height:1.9">
+            “Dan di antara tanda-tanda kebesaran-Nya, Allah menciptakan pasangan hidup agar manusia menemukan ketenangan di dalamnya.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="acara">
+      <div class="title"><p class="script">Save The Date</p><h2>Detail Acara</h2></div>
+      <div class="grid">
+        <div class="card">
+          <h3>Hari & Tanggal</h3>
+          <p class="rekening">Minggu<br>23 Agustus 2026</p>
+        </div>
+        <div class="card">
+          <h3>Waktu</h3>
+          <p class="rekening">10.00 WITA</p>
+        </div>
+        <div class="card">
+          <h3>Lokasi</h3>
+          <p>Desa Malei Tojo, Kec. Tojo Barat, Kab. Tojo Una-Una</p><br>
+          <a class="btn" href="https://maps.app.goo.gl/5Mg7rs3Fu7osuoMJ6" target="_blank">Buka Maps</a>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>Hitung Mundur Acara</h3>
+        <div class="countdown">
+          <div class="timebox"><b id="d">0</b><br>Hari</div>
+          <div class="timebox"><b id="h">0</b><br>Jam</div>
+          <div class="timebox"><b id="m">0</b><br>Menit</div>
+          <div class="timebox"><b id="s">0</b><br>Detik</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <div class="title"><p class="script">Our Gallery</p><h2>Galeri Foto</h2></div>
+      <div class="gallery">
+        <img src="assets/couple_standing.jpg" alt="">
+        <img src="assets/bride.jpg" alt="">
+        <img src="assets/rings.jpg" alt="">
+        <img src="assets/couple_sitting.jpg" alt="">
+        <img src="assets/couple_bw.jpg" alt="">
+      </div>
+    </section>
+
+    <section id="amplop">
+      <div class="title"><p class="script">Wedding Gift</p><h2>Amplop Digital</h2></div>
+      <div class="grid">
+        <div class="card">
+          <h3>BRI</h3>
+          <p class="rekening" id="bri">035901170986501</p>
+          <p>a.n Gangsar Prayogi</p><br>
+          <button class="btn" onclick="copyText('035901170986501')">Salin Nomor</button>
+        </div>
+        <div class="card">
+          <h3>Bank Sulselbar</h3>
+          <p class="rekening" id="sulselbar">0952010000335014</p>
+          <p>a.n Putri Desiana J. Paseda</p><br>
+          <button class="btn" onclick="copyText('0952010000335014')">Salin Nomor</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <div class="title"><p class="script">RSVP</p><h2>Konfirmasi Kehadiran</h2></div>
+      <div class="card">
+        <input id="nama" placeholder="Nama Anda">
+        <select id="hadir">
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+          <option value="Masih Ragu">Masih Ragu</option>
+        </select>
+        <textarea id="ucapan" placeholder="Ucapan dan doa"></textarea>
+        <button class="btn" onclick="sendWA()">Kirim via WhatsApp</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="script">Terima Kasih</p>
+    <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const to = params.get("to");
+    if(to) document.getElementById("guestName").innerText = decodeURIComponent(to.replace(/\+/g," "));
+
+    function openInvite(){
+      document.getElementById("gate").classList.add("open");
+      setTimeout(()=>document.getElementById("cover").classList.add("hide"), 950);
+      const audio = document.getElementById("bgm");
+      audio.play().catch(()=>{});
+    }
+    function toggleMusic(){
+      const a=document.getElementById("bgm");
+      if(a.paused){a.play();}else{a.pause();}
+    }
+    function copyText(text){
+      navigator.clipboard.writeText(text);
+      alert("Nomor rekening disalin");
+    }
+    function sendWA(){
+      const nama=document.getElementById("nama").value || "-";
+      const hadir=document.getElementById("hadir").value;
+      const ucapan=document.getElementById("ucapan").value || "-";
+      const msg=`RSVP Undangan Gangsar & Putri%0A%0ANama: ${nama}%0AKehadiran: ${hadir}%0AUcapan: ${ucapan}`;
+      window.open(`https://wa.me/?text=${msg}`,"_blank");
+    }
+    function countdown(){
+      const target = new Date("2026-08-23T10:00:00+08:00").getTime();
+      const now = Date.now();
+      let gap = Math.max(0, target-now);
+      const d=Math.floor(gap/(1000*60*60*24)); gap-=d*86400000;
+      const h=Math.floor(gap/(1000*60*60)); gap-=h*3600000;
+      const m=Math.floor(gap/(1000*60)); gap-=m*60000;
+      const s=Math.floor(gap/1000);
+      document.getElementById("d").innerText=d;
+      document.getElementById("h").innerText=h;
+      document.getElementById("m").innerText=m;
+      document.getElementById("s").innerText=s;
+    }
+    setInterval(countdown,1000); countdown();
+
+    const p=document.getElementById("particles");
+    for(let i=0;i<55;i++){
+      const s=document.createElement("span");
+      s.style.left=Math.random()*100+"%";
+      s.style.animationDelay=Math.random()*9+"s";
+      s.style.animationDuration=(6+Math.random()*8)+"s";
+      p.appendChild(s);
+    }
+  </script>
+</body>
+</html>
